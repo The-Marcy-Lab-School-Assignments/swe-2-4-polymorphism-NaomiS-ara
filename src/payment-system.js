@@ -1,18 +1,68 @@
 /* eslint-disable max-classes-per-file */
 
 class Payment {
+constructor(amount, recipient) {
+this.amount = amount;
+this.recipient = recipient;
+this.status = 'pending';
+}
+
+process() {
+this.status = 'completed';
+return `Payment of $${this.amount} to ${this.recipient} completed`;
+
+}
+getDetails() {
+  return `$${this.amount} to ${this.recipient} - Status: ${this.status}`;
+}
 
 }
 
-class CreditCardPayment {
 
+
+class CreditCardPayment extends Payment {
+constructor(amount, recipient, cardNumber) {
+  super(amount, recipient);
+  this.cardNumber = cardNumber;
+}
+process() {
+  super.process();
+  const last4 = this.cardNumber.slice(-4);
+  return `${super.getDetails()} (Card: ****${last4})`;
+}
+ getDetails() {
+        const last4 = this.cardNumber.slice(-4); // last 4 digits for details
+        return `${super.getDetails()} (Card: ****${last4})`;
+ } 
 }
 
-class PayPalPayment {
-
+class PayPalPayment extends Payment {
+  constructor(amount, recipient, email) {
+super(amount, recipient);
+this.email = email;
+  
 }
 
-const processPayments = (payments) => {
+process() {
+  super.process();
+  return `Payment of $${this.amount} to ${this.recipient} completed via PayPal (${this.email})`;
+    
+}
+
+getDetails() {
+  return `${super.getDetails()} (PayPal: ${this.email})`;
+}
+
+constprocessPayments = (payments) => {
+let total = 0;
+for (const payment of payments) {
+        console.log(payment.getDetails());
+        console.log(payment.process());
+        total += payment.amount;
+    }
+
+    return total;
+}
 
 };
 
