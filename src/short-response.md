@@ -50,7 +50,8 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
-
+This code demonstrates **polymorphism** because different subclasses (`Circle` and `Square`) override the same method, `getArea()`, from the parent class `Shape`. Each subclass provides its own implementation of `getArea()` that correctly calculates the area for that specific shape. When the `reduce()` function calls `shape.getArea()`, JavaScript automatically invokes the appropriate version of the method based on the object’s actual type. This allows the code to treat all shapes uniformly—without needing to check whether a shape is a circle or a square. 
+**play()**
 ---
 
 ## Prompt 2
@@ -111,3 +112,8 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+To use inheritance and polymorphism, both Song and Podcast should extend Media and override a shared play() method instead of defining separate method names. Each subclass would call super(title) in the constructor and then implement its own version of play() to return the appropriate string. This ensures all media types share a common interface while still customizing behavior.
+After these changes, the loop becomes much simpler because every item now responds to the same play() method. The updated loop is just:
+
+```js
+playlist.forEach(item => console.log(item.play()));
